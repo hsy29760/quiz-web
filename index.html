@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>浮力与生活 - 课后学习中心</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="nav-bar" id="nav-bar"></div>
+  <div class="main-content">
+    <div class="container" id="app"></div>
+  </div>
+
+  <!-- 设置模态框（包含题型选择） -->
+  <div class="modal" id="settingsModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>⚙️ 答题设置</h2>
+        <button class="modal-close" onclick="closeSettingsModal()">✕</button>
+      </div>
+      <div class="input-group">
+        <label>每次答题数量：</label>
+        <input type="number" id="questionCountInput" min="1" max="50" value="10">
+      </div>
+      <div class="input-group">
+        <label>题型选择：</label>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <label><input type="checkbox" value="single" id="typeSingle" checked> 单选题</label>
+          <label><input type="checkbox" value="multiple" id="typeMultiple" checked> 多选题</label>
+          <label><input type="checkbox" value="judge" id="typeJudge" checked> 判断题</label>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="saveSettings()" style="width:100%">保存设置</button>
+    </div>
+  </div>
+
+  <!-- 题库浏览模态框 -->
+  <div class="modal" id="quizModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📚 全部题库（50题）</h2>
+        <button class="modal-close" onclick="closeQuizModal()">✕</button>
+      </div>
+      <div id="quizModalList"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/result.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/wrong.js"></script>
+  <script src="js/study.js"></script> 
+  <script src="js/main.js"></script>
+</body>
+</html>
