@@ -3,22 +3,54 @@ window.renderHome = function() {
   const wrongCount = window.getWrongQuestionsCount();
   const typeMap = { single:'单选', multiple:'多选', judge:'判断' };
   const typeText = window.state.allowedTypes.map(t => typeMap[t]).join('、');
-
-  // 生成学习资源列表（一行一个）
-  let studyResourcesHTML = '';
-  window.studyResources.forEach(res => {
-    studyResourcesHTML += `
-      <div class="study-item" onclick="window.openResource('${res.url}')">
-        <div class="study-item-title">📺 ${res.title}</div>
-        <div class="study-item-desc">${res.description}</div>
-        <div class="study-item-tags">
-          <span class="study-tag-category">${res.category}</span>
-          <span class="study-tag-platform">${res.platform === 'bilibili' ? 'B站视频' : '外部链接'}</span>
+  
+  // 习题精讲数据
+  const lectureQuestions = [
+    {
+      id: 1,
+      title: '题目 1',
+      content: '一个体积为500cm^3的木块，漂浮在水面上，露出水面的体积是总体积的五分之二。求:(1)木块排开水的体积;(2)木块受到的浮力;(3)木块的质量。取g=10N/kg，水的密度为1.0X10kg/m^3。',
+      qrCode: 'images/qr-codes/Q1.jpg'
+    },
+    {
+      id: 2,
+      title: '题目 2',
+      content: '底面积为3X10^2m^2的柱形容器置于水平桌面上，体积为2X10^3m^3金属块浸没在水中，水深0.2米。求金属块受到的浮力F浮',
+      qrCode: 'images/qr-codes/Q2.jpg'
+    },
+    {
+      id: 3,
+      title: '题目 3',
+      content: '一个质量为5.4kg的实心铝块，密度:ρ铝=2.7x10^2kg/m^3，把它完全浸没在水中，水的密度ρ水=1.0x10^3kg/m^3，g取10N/kg.求铝块浸没在水中受到的浮力。',
+      qrCode: 'images/qr-codes/Q3.jpg'
+    }
+  ];
+  
+  // 生成习题精讲 HTML
+  let lectureHTML = `
+    <div class="section-title">📖 习题精讲</div>
+    <div class="lecture-grid">
+  `;
+  
+  lectureQuestions.forEach(function(q) {
+    lectureHTML += `
+      <div class="lecture-card">
+        <div class="lecture-header">
+          <h3 class="lecture-title">${q.title}</h3>
+        </div>
+        <div class="lecture-content">
+          <p class="lecture-text">${q.content}</p>
+        </div>
+        <div class="lecture-qr">
+          <p class="lecture-qr-label">扫码看讲解</p>
+          <img src="${q.qrCode}" alt="讲解二维码 ${q.title}" class="qr-image" onclick="window.enlargeQRCode('${q.qrCode}', '${q.title}', event)">
         </div>
       </div>
     `;
   });
-
+  
+  lectureHTML += `</div>`;
+  
   return `
     <div class="home">
       <div class="hero">
@@ -71,18 +103,8 @@ window.renderHome = function() {
         </div>
       </div>
 
-      <!-- ========== 新增自主学习模块（底部） ========== -->
-      <div class="section-title">📖 自主学习</div>
-      <div class="study-module">
-        <div class="study-intro">
-          <h3>📺 精选学习资源</h3>
-          <p>选择感兴趣的内容，点击卡片即可跳转到对应学习平台（B站/可汗学院等）观看视频。</p>
-          <p class="study-tip">💡 提示：所有链接均为公开优质学习资源，安全可靠。</p>
-        </div>
-        <div class="study-list">
-          ${studyResourcesHTML}
-        </div>
-      </div>
+      <!-- 习题精讲模块 -->
+      ${lectureHTML}
     </div>
   `;
 };

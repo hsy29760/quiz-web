@@ -5,6 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>浮力与生活 - 课后学习中心</title>
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* ========== 二维码放大模态框样式 ========== */
+    .qr-modal {
+      display: none;
+      position: fixed;
+      z-index: 3000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .qr-modal.show {
+      display: flex;
+    }
+
+    .qr-modal-content {
+      background-color: var(--light-bg);
+      padding: 30px;
+      border-radius: 20px;
+      position: relative;
+      max-width: 90%;
+      animation: slideUp 0.3s ease;
+    }
+
+    .qr-modal h3 {
+      margin-bottom: 16px;
+      font-size: 1.2em;
+      color: var(--text-color);
+      text-align: center;
+    }
+
+    .qr-modal-image {
+      max-width: 400px;
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .qr-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 1.8em;
+      cursor: pointer;
+      color: var(--text-color);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="nav-bar" id="nav-bar"></div>
@@ -46,6 +120,24 @@
     </div>
   </div>
 
+  <!-- AI 助手浮窗 -->
+  <div class="ai-assistant hidden" id="aiAssistant">
+    <div class="ai-header">
+      <h3>🤖 智能助手</h3>
+      <button class="ai-close" onclick="toggleAIAssistant()">−</button>
+    </div>
+    <div class="ai-chat-box" id="aiChatBox">
+      <div class="ai-welcome">👋 你好！我是浮力助手，有任何关于浮力的问题都可以问我哦</div>
+    </div>
+    <div class="ai-input-area">
+      <input type="text" id="aiInput" placeholder="输入你的问题..." class="ai-input">
+      <button onclick="sendAIQuestion()" class="ai-send">发送</button>
+    </div>
+  </div>
+
+  <!-- 打开 AI 助手按钮 -->
+  <button class="ai-fab" id="aiFab" onclick="toggleAIAssistant()">🤖</button>
+
   <script src="js/data.js"></script>
   <script src="js/state.js"></script>
   <script src="js/utils.js"></script>
@@ -54,7 +146,8 @@
   <script src="js/result.js"></script>
   <script src="js/history.js"></script>
   <script src="js/wrong.js"></script>
-  <script src="js/study.js"></script> 
+  <script src="js/study.js"></script>
+  <script src="js/ai.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

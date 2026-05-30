@@ -1,5 +1,4 @@
 // ========== 自主学习资源数据 ==========
-// ========== 自主学习资源数据 ==========
 window.studyResources = [
   {
     id: 1,
@@ -117,17 +116,19 @@ window.saveSettings = function() {
   window.render();
 };
 
-// ========== 导航栏渲染（移除自主学习按钮） ==========
+// ========== 导航栏渲染（新增自主学习按钮） ==========
 function renderNavBar() {
   const wrongCount = window.getWrongQuestionsCount();
   const isHome = window.state.page === 'home';
   const isHistory = window.state.page === 'history' || window.state.page === 'detail';
   const isWrong = window.state.page === 'wrong-questions';
+  const isStudy = window.state.page === 'study';
   return `
     <div class="nav-container">
       <div class="nav-logo" onclick="window.goHome()">🌊 浮力与生活</div>
       <div class="nav-links">
         <button class="nav-link ${isHome ? 'active' : ''}" onclick="window.goHome()">🏠 首页</button>
+        <button class="nav-link ${isStudy ? 'active' : ''}" onclick="window.openStudy()">📖 自主学习</button>
         <button class="nav-link ${isHistory ? 'active' : ''}" onclick="window.viewHistory()">📋 历史</button>
         <button class="nav-link ${isWrong ? 'active' : ''}" onclick="window.viewWrongQuestions()" style="position:relative;">
           ❌ 错题本
@@ -137,6 +138,42 @@ function renderNavBar() {
     </div>
   `;
 }
+
+// ========== 自主学习页面渲染 ==========
+window.renderStudyPage = function() {
+  let resourcesHTML = '';
+  window.studyResources.forEach(res => {
+    resourcesHTML += `
+      <div class="study-item" onclick="window.openResource('${res.url}')">
+        <div class="study-item-title">📺 ${res.title}</div>
+        <div class="study-item-desc">${res.description}</div>
+        <div class="study-item-tags">
+          <span class="study-tag-category">${res.category}</span>
+          <span class="study-tag-platform">${res.platform === 'bilibili' ? 'B站视频' : '外部链接'}</span>
+        </div>
+      </div>
+    `;
+  });
+  return `
+    <div class="page-title">📖 自主学习中心</div>
+    <div class="study-intro">
+      <h3>📺 精选学习资源</h3>
+      <p>选择感兴趣的内容，点击卡片即可跳转到对应学习平台（B站）观看视频。</p>
+      <p class="study-tip">💡 提示：所有链接均为公开优质学习资源，安全可靠。</p>
+    </div>
+    <div class="study-list">
+      ${resourcesHTML}
+    </div>
+    <div class="list-footer" style="margin-top: 20px;">
+      <button class="btn btn-primary" onclick="window.goHome()">返回首页</button>
+    </div>
+  `;
+};
+
+window.openStudy = function() {
+  window.state.page = 'study';
+  window.render();
+};
 
 // ========== 答题相关函数（保持不变） ==========
 window.startTimer = function() {
@@ -309,7 +346,7 @@ window.startQuiz = function() {
   window.startTimer();
 };
 
-// ========== 页面路由（移除 study 页面） ==========
+// ========== 页面路由 ==========
 window.viewHistory = function() {
   window.state.page = 'history';
   window.state.selectedHistoryIndex = null;
@@ -387,7 +424,7 @@ window.goHome = function() {
   window.render();
 };
 
-// ========== 主渲染（移除 study 分支） ==========
+// ========== 主渲染（增加 study 分支） ==========
 window.render = function() {
   document.getElementById('nav-bar').innerHTML = renderNavBar();
   const app = document.getElementById('app');
@@ -403,6 +440,8 @@ window.render = function() {
     app.innerHTML = window.renderHistoryDetail();
   } else if (window.state.page === 'wrong-questions') {
     app.innerHTML = window.renderWrongQuestions();
+  } else if (window.state.page === 'study') {
+    app.innerHTML = window.renderStudyPage();
   }
 };
 
@@ -413,7 +452,7 @@ window.addEventListener('load', () => {
   const savedTypes = localStorage.getItem('quiz-allowed-types');
   window.state.allowedTypes = savedTypes ? JSON.parse(savedTypes) : ['single', 'multiple', 'judge'];
   window.render();
-  console.log('✅ 应用已加载，自主学习模块已添加至首页');
+  console.log('✅ 应用已加载，自主学习模块为独立页面');
 });
 
 window.addEventListener('click', (e) => {
